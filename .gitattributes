@@ -1,0 +1,3 @@
+# Preserve upstream patch context and verbatim dependency license formatting.
+onvif/patches/*.patch -whitespace
+sd/yi-onvif/LICENSE-* -whitespace

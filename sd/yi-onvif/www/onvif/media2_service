@@ -1,0 +1,3 @@
+#!/bin/sh
+cd /tmp/hd1/yi-onvif/www/onvif || exit 1
+exec /tmp/hd1/yi-onvif/bin/onvif_simple_server -c /tmp/yi-onvif.conf media2_service

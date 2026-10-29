@@ -1,0 +1,38 @@
+--- a/groupsock/GroupsockHelper.cpp
++++ b/groupsock/GroupsockHelper.cpp
+@@ -134,7 +134,7 @@
+ #else
+ #ifdef SO_REUSEPORT
+   if (setsockopt(newSocket, SOL_SOCKET, SO_REUSEPORT,
+-		 (const char*)&reuseFlag, sizeof reuseFlag) < 0) {
++		 (const char*)&reuseFlag, sizeof reuseFlag) < 0 && errno != ENOPROTOOPT && errno != EINVAL) {
+     socketErr(env, "setsockopt(SO_REUSEPORT) error: ");
+     closeSocket(newSocket);
+     return -1;
+@@ -321,7 +321,7 @@
+ #else
+ #ifdef SO_REUSEPORT
+   if (setsockopt(newSocket, SOL_SOCKET, SO_REUSEPORT,
+-		 (const char*)&reuseFlag, sizeof reuseFlag) < 0) {
++		 (const char*)&reuseFlag, sizeof reuseFlag) < 0 && errno != ENOPROTOOPT && errno != EINVAL) {
+     socketErr(env, "setsockopt(SO_REUSEPORT) error: ");
+     closeSocket(newSocket);
+     return -1;
+--- a/liveMedia/GenericMediaServer.cpp
++++ b/liveMedia/GenericMediaServer.cpp
+@@ -1,3 +1,4 @@
++#define ALLOW_RTSP_SERVER_PORT_REUSE 1
+ /**********
+ This library is free software; you can redistribute it and/or modify it under
+ the terms of the GNU Lesser General Public License as published by the
+--- a/liveMedia/ServerMediaSession.cpp
++++ b/liveMedia/ServerMediaSession.cpp
+@@ -372,7 +372,7 @@
+ 
+   if (fTrackId == NULL) {
+     char buf[100];
+-    sprintf(buf, "track%d", fTrackNumber);
++    sprintf(buf, "trackID=%d", fTrackNumber-1);
+     fTrackId = strDup(buf);
+   }
+   return fTrackId;

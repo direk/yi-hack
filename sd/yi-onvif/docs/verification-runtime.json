@@ -1,0 +1,41 @@
+{
+  "binaries": [
+    {
+      "binary": "lighttpd",
+      "bytes": 322980,
+      "static_ARM926EJS_softfloat": true
+    },
+    {
+      "binary": "onvif_simple_server",
+      "bytes": 280256,
+      "static_ARM926EJS_softfloat": true
+    },
+    {
+      "binary": "wsd_simple_server",
+      "bytes": 108580,
+      "static_ARM926EJS_softfloat": true
+    },
+    {
+      "binary": "yi_h264_server",
+      "bytes": 324840,
+      "static_ARM926EJS_softfloat": true
+    },
+    {
+      "binary": "yi_normalize",
+      "bytes": 1360196,
+      "static_ARM926EJS_softfloat": true
+    }
+  ],
+  "shell_syntax_checks": 11,
+  "backed_up_files_verified": 33,
+  "camera_runtime_tested": true,
+  "Protect_adoption_tested": true,
+  "Protect_picture_user_confirmed": true,
+  "camera_only": true,
+  "services_restart_verified": true,
+  "post_restart_picture_user_confirmed": true,
+  "computer_go2rtc_stopped": true,
+  "sd_autostart_installed": true,
+  "cold_boot_tested": false,
+  "temporary_recovery_cron_removed": true
+}

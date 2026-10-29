@@ -1,0 +1,21 @@
+{
+  "onvif_commit": "d0ca1a78fefeb47aeb0207b68ac0f56adf92bc13",
+  "target": "arm-linux.3.0.8-musleabi / arm926ej_s",
+  "zig": "0.14.1",
+  "lighttpd": "1.4.79",
+  "mbedtls": "2.28.10",
+  "json-c": "0.18",
+  "runtime_tested": true,
+  "sha256": {
+    "bin/lighttpd": "25f3590ee0cffd6aeb03cdb090c12fdcbb37a02aff8e3881d1edf886dd787b23",
+    "bin/onvif_simple_server": "8056d23aaf856def9196a611a404c7d0920c3ad8ca053f2d555660546d96b5b0",
+    "bin/wsd_simple_server": "c5da4df3e7a4a20703a779b7d503fb01b3c1978812db06b684b14593cefb6694",
+    "bin/yi_h264_server": "2a0ad24e2eca6505ba5c6d08f4a4ce92dc6d337817fb4f650848a5ed1b9c0e34",
+    "bin/yi_normalize": "3c58e2ad47171da47493e1f9cef49c4ebcf9880fa496a1948e5ca6a7eda47e83"
+  },
+  "ffmpeg": "7.1.1",
+  "live555_commit": "a0eb8f918e83914c10c6c6a358eb2bb4d778f577",
+  "protect_picture_user_confirmed": true,
+  "computer_bridge_required": false,
+  "video_reencoded": false
+}

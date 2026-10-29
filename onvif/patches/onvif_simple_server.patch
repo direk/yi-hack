@@ -1,0 +1,61 @@
+diff --git a/onvif_notify_server.c b/onvif_notify_server.c
+index 21ca517..25c0373 100644
+--- a/onvif_notify_server.c
++++ b/onvif_notify_server.c
+@@ -40,10 +40,10 @@
+ #include "log.h"
+ #include "onvif_simple_server.h"
+ 
+-#define DEFAULT_CONF_FILE "/etc/onvif_simple_server.conf"
++#define DEFAULT_CONF_FILE "/tmp/hd1/yi-onvif/etc/onvif.conf"
+ #define DEFAULT_JSON_CONF_FILE "/etc/onvif_simple_server.json"
+-#define DEFAULT_LOG_FILE "/var/log/onvif_notify_server.log"
+-#define DEFAULT_PID_FILE "/var/run/onvif_notify_server.pid"
++#define DEFAULT_LOG_FILE "/tmp/yi-onvif-onvif_notify_server.log"
++#define DEFAULT_PID_FILE "/tmp/yi-onvif-onvif_notify_server.pid"
+ #define DEFAULT_TEMPLATE_DIR "/etc/onvif_notify_server"
+ #define INOTIFY_DIR "/tmp/onvif_notify_server"
+ 
+diff --git a/onvif_simple_server.c b/onvif_simple_server.c
+index d2c384f..5627483 100644
+--- a/onvif_simple_server.c
++++ b/onvif_simple_server.c
+@@ -38,9 +38,9 @@
+ #include "utils.h"
+ #include "log.h"
+ 
+-#define DEFAULT_CONF_FILE "/etc/onvif_simple_server.conf"
++#define DEFAULT_CONF_FILE "/tmp/hd1/yi-onvif/etc/onvif.conf"
+ #define DEFAULT_JSON_CONF_FILE "/etc/onvif_simple_server.json"
+-#define DEFAULT_LOG_FILE "/var/log/onvif_simple_server.log"
++#define DEFAULT_LOG_FILE "/tmp/yi-onvif-onvif_simple_server.log"
+ #define DEBUG_FILE "/tmp/onvif_simple_server.debug"
+ 
+ #define ROTATION_LOG_LENGTH 3
+diff --git a/utils.c b/utils.c
+index 88d9c70..aba5f4f 100644
+--- a/utils.c
++++ b/utils.c
+@@ -51,7 +51,9 @@
+ #endif
+ #endif
+ 
++#ifdef USE_ZLIB
+ #include <zlib.h>
++#endif
+ 
+ #include "utils.h"
+ #include "onvif_simple_server.h"
+diff --git a/wsd_simple_server.c b/wsd_simple_server.c
+index 74df0f0..7deb6b8 100644
+--- a/wsd_simple_server.c
++++ b/wsd_simple_server.c
+@@ -42,7 +42,7 @@
+ #define PORT 3702
+ #define TYPE "NetworkVideoTransmitter"
+ 
+-#define DEFAULT_LOG_FILE     "/var/log/wsd_simple_server.log"
++#define DEFAULT_LOG_FILE     "/tmp/yi-onvif-wsd_simple_server.log"
+ #define DEFAULT_TEMPLATE_DIR "/etc/wsd_simple_server"
+ 
+ #define RECV_BUFFER_LEN 4096
