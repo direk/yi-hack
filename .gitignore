@@ -1,1 +1,16 @@
 sd/test/http/index.html
+
+# ONVIF development/build outputs
+/.build/
+/.build-inputs/
+/dist/
+__pycache__/
+*.pyc
+# Local camera credentials and backups
+private/
+workbench/
+*.local.conf
+*.before-yi-native
+*.before-yi-onvif-test4
+*.native-new
+*.recovery-new

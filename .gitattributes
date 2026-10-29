@@ -1,3 +1,5 @@
 # Preserve upstream patch context and verbatim dependency license formatting.
 onvif/patches/*.patch -whitespace
 sd/yi-onvif/LICENSE-* -whitespace
+# This file preserves the original README verbatim, including setext headings.
+README.upstream.md -whitespace conflict-marker-size=64

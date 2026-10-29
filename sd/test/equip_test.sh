@@ -440,6 +440,6 @@ df -h >> ${LOG_FILE}
 
 sync
 
-
-
-
+# BEGIN yi-onvif native startup
+[ ! -f /tmp/hd1/yi-onvif/boot.sh ] || sh /tmp/hd1/yi-onvif/boot.sh &
+# END yi-onvif native startup
