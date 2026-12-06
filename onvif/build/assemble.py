@@ -198,7 +198,7 @@ shutil.copy2(root/'lighttpd-1.4.79/COPYING',pkg/'LICENSE-lighttpd.txt')
 shutil.copy2(root/'mbedtls-2.28.10/LICENSE',pkg/'LICENSE-mbedtls.txt')
 shutil.copy2(root/'json-c-json-c-0.18-20240915/COPYING',pkg/'LICENSE-json-c.txt')
 shutil.copy2(root/'zig-aarch64-macos-0.14.1/lib/libc/musl/COPYRIGHT',pkg/'LICENSE-musl.txt')
-info={'onvif_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip(),
+info={'onvif_commit':'d0ca1a78fefeb47aeb0207b68ac0f56adf92bc13',
       'target':'arm-linux.3.0.8-musleabi / arm926ej_s', 'zig':'0.14.1', 'lighttpd':'1.4.79',
       'mbedtls':'2.28.10', 'json-c':'0.18', 'runtime_tested':True,
       'sha256':{str(p.relative_to(pkg)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((pkg/'bin').iterdir())}}

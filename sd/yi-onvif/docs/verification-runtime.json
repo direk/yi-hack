@@ -1,41 +1,203 @@
 {
-  "binaries": [
+  "release": "test5",
+  "date": "2026-12-06",
+  "camera": "Yi Ants 22CN / Hi3518 / ARM926EJ-S / Linux 3.0.8",
+  "protect_version": "7.3.74",
+  "protect_picture_user_confirmed": true,
+  "user_report": "After software reboot: automatic image recovery, clean moving video, approximately 3 seconds of latency; stability prioritized over frame rate.",
+  "video_reencoded": false,
+  "computer_bridge_required": false,
+  "strict_decode": {
+    "passed": true,
+    "exit": 0,
+    "timed_out": false,
+    "requested_seconds": 300.0,
+    "wall_seconds": 291.91,
+    "media_seconds": 300.008,
+    "decoded_frames": 3098,
+    "max_frame_gap_seconds": 1.01,
+    "last_progress": {
+      "frame": "3098",
+      "fps": "10.85",
+      "stream_0_0_q": "-0.0",
+      "bitrate": "N/A",
+      "total_size": "N/A",
+      "out_time_us": "300007522",
+      "out_time_ms": "300007522",
+      "out_time": "00:05:00.007522",
+      "dup_frames": "0",
+      "drop_frames": "0",
+      "speed": "1.05x",
+      "progress": "end"
+    },
+    "stderr": ""
+  },
+  "reconnections": [
     {
-      "binary": "lighttpd",
-      "bytes": 322980,
-      "static_ARM926EJS_softfloat": true
+      "attempt": 1,
+      "exit": 0,
+      "stdout": "PLAY accepted; pausing reads for 0s\nValid framing: 66 video RTP packets, 57860 payload bytes",
+      "stderr": ""
     },
     {
-      "binary": "onvif_simple_server",
-      "bytes": 280256,
-      "static_ARM926EJS_softfloat": true
+      "attempt": 2,
+      "exit": 0,
+      "stdout": "PLAY accepted; pausing reads for 0s\nValid framing: 59 video RTP packets, 52561 payload bytes",
+      "stderr": ""
     },
     {
-      "binary": "wsd_simple_server",
-      "bytes": 108580,
-      "static_ARM926EJS_softfloat": true
-    },
-    {
-      "binary": "yi_h264_server",
-      "bytes": 324840,
-      "static_ARM926EJS_softfloat": true
-    },
-    {
-      "binary": "yi_normalize",
-      "bytes": 1360196,
-      "static_ARM926EJS_softfloat": true
+      "attempt": 3,
+      "exit": 0,
+      "stdout": "PLAY accepted; pausing reads for 0s\nValid framing: 73 video RTP packets, 65915 payload bytes",
+      "stderr": ""
     }
   ],
-  "shell_syntax_checks": 11,
-  "backed_up_files_verified": 33,
-  "camera_runtime_tested": true,
-  "Protect_adoption_tested": true,
-  "Protect_picture_user_confirmed": true,
-  "camera_only": true,
-  "services_restart_verified": true,
-  "post_restart_picture_user_confirmed": true,
-  "computer_go2rtc_stopped": true,
-  "sd_autostart_installed": true,
+  "backpressure": "An 8-second stalled RTSP/TCP client was disconnected; concurrent strict decoding passed.",
+  "normalizer_snapshot": {
+    "read_au": 7750,
+    "sent_au": 7750,
+    "dropped_au": 0,
+    "sessions": 1,
+    "source_errors": 0,
+    "socket_errors": 0
+  },
+  "service_restart_tested": true,
   "cold_boot_tested": false,
-  "temporary_recovery_cron_removed": true
+  "long_term_endurance": "Not verified beyond the recorded test period.",
+  "native_sha256": {
+    "bin/yi_h264_server": "0c4606956c52700b8dda1464101f90c8a9b64f1979ddf5451e5be96df4d84caa",
+    "bin/yi_normalize": "e92d139ce0f4be1c84116e91c656bee435790b172c6d01afb0bd62712d7473a4"
+  },
+  "service_restart_decode": {
+    "passed": true,
+    "exit": 0,
+    "timed_out": false,
+    "requested_seconds": 60.0,
+    "wall_seconds": 60.63,
+    "media_seconds": 59.999,
+    "decoded_frames": 1020,
+    "max_frame_gap_seconds": 1.01,
+    "last_progress": {
+      "frame": "1020",
+      "fps": "18.21",
+      "stream_0_0_q": "-0.0",
+      "bitrate": "N/A",
+      "total_size": "N/A",
+      "out_time_us": "59998867",
+      "out_time_ms": "59998867",
+      "out_time": "00:00:59.998867",
+      "dup_frames": "0",
+      "drop_frames": "0",
+      "speed": "1.07x",
+      "progress": "end"
+    },
+    "stderr": ""
+  },
+  "camera_reboot_tested": true,
+  "cold_boot_note": "Software reboot and automatic SD startup verified; physical power removal was not tested.",
+  "source_rebuild": {
+    "normalizer": "built successfully from a clean extracted source bundle",
+    "rtsp_server": "built successfully; identical to the installed binary",
+    "bit_reproducibility": "Normalizer rebuild differs in binary hash; the installed, hardware-tested binary remains the release reference."
+  },
+  "after_reboot_decode": {
+    "passed": true,
+    "exit": 0,
+    "timed_out": false,
+    "requested_seconds": 300.0,
+    "wall_seconds": 301.45,
+    "media_seconds": 300.037,
+    "decoded_frames": 3830,
+    "max_frame_gap_seconds": 1.014,
+    "last_progress": {
+      "frame": "3830",
+      "fps": "12.82",
+      "stream_0_0_q": "-0.0",
+      "bitrate": "N/A",
+      "total_size": "N/A",
+      "out_time_us": "300037167",
+      "out_time_ms": "300037167",
+      "out_time": "00:05:00.037167",
+      "dup_frames": "0",
+      "drop_frames": "0",
+      "speed": "   1x",
+      "progress": "end"
+    },
+    "stderr": ""
+  },
+  "source_rebuild_details": {
+    "yi_normalize": {
+      "installed_sha256": "e92d139ce0f4be1c84116e91c656bee435790b172c6d01afb0bd62712d7473a4",
+      "rebuilt_sha256": "ccfbad81fc31b0d75a1bd90f8a1fac86c62ff525a1efc22f8876d13b8b2fc894",
+      "identical": false
+    },
+    "yi_h264_server": {
+      "installed_sha256": "0c4606956c52700b8dda1464101f90c8a9b64f1979ddf5451e5be96df4d84caa",
+      "rebuilt_sha256": "0c4606956c52700b8dda1464101f90c8a9b64f1979ddf5451e5be96df4d84caa",
+      "identical": true
+    }
+  },
+  "validated_decoded_frames": 7948,
+  "validated_media_seconds": 660.044,
+  "additional_camera_validation": {
+    "camera": "Second Hi3518 / ARM926EJ-S / Linux 3.0.8 unit",
+    "native_sha256": {
+      "yi_normalize": "e92d139ce0f4be1c84116e91c656bee435790b172c6d01afb0bd62712d7473a4",
+      "yi_h264_server": "0c4606956c52700b8dda1464101f90c8a9b64f1979ddf5451e5be96df4d84caa"
+    },
+    "protect_picture_user_confirmed": true,
+    "strict_decode": {
+      "passed": true,
+      "exit": 0,
+      "timed_out": false,
+      "requested_seconds": 60.0,
+      "wall_seconds": 62.18,
+      "media_seconds": 59.969,
+      "decoded_frames": 261,
+      "max_frame_gap_seconds": 1.512,
+      "last_progress": {
+        "frame": "261",
+        "fps": "4.75",
+        "stream_0_0_q": "-0.0",
+        "bitrate": "N/A",
+        "total_size": "N/A",
+        "out_time_us": "59968522",
+        "out_time_ms": "59968522",
+        "out_time": "00:00:59.968522",
+        "dup_frames": "0",
+        "drop_frames": "0",
+        "speed": "1.09x",
+        "progress": "end"
+      },
+      "stderr": ""
+    },
+    "software_reboot_tested": false,
+    "automatic_startup_hook_present": true,
+    "health_snapshot": {
+      "normalizer": {
+        "updated_unix": 1796569706,
+        "read_au": 3909,
+        "sent_au": 3909,
+        "dropped_au": 0,
+        "sessions": 1,
+        "source_errors": 0,
+        "socket_errors": 0,
+        "last_pts_us": 1796569705671998
+      },
+      "server": {
+        "updated_unix": 1796569711,
+        "received_au": 3983,
+        "rejected_au": 0,
+        "queued_au": 61,
+        "queued_bytes": 261858,
+        "sources": 1
+      }
+    }
+  },
+  "aggregate_validation": {
+    "camera_count": 2,
+    "decoded_frames": 8209,
+    "media_seconds": 720.013,
+    "decoding_errors": 0
+  }
 }

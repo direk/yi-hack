@@ -14,11 +14,10 @@ To restart:
 
 ```sh
 sh /tmp/hd1/yi-onvif/stop.sh
-sleep 2
 sh /tmp/hd1/yi-onvif/start.sh
 ```
 
-Allow about 15–30 seconds for the stream to become ready. Rapid restart was tested after the IPv4 address-reuse fix. There is no need to rerun the base hack or restart Wi-Fi.
+Allow a few seconds for the next keyframe and the Protect playback buffer. `stop.sh` waits for managed processes to exit before returning. Rapid restart was tested after the IPv4 address-reuse fix. There is no need to rerun the base hack or restart Wi-Fi.
 
 To stop only this add-on:
 
@@ -50,6 +49,8 @@ Restart services after manual configuration edits. `setup.sh` is the exception b
 
 ## Upgrade over FTP
 
+Test5 changes the local video transport. Upgrade both native binaries and the startup scripts together using the complete package. Retain the camera's own credentials and identity.
+
 Do not overwrite an executing binary. Upload the complete replacement folder to **`/tmp/hd1/yi-onvif.new`**, alongside the existing installation. Check that `.new` directly contains `start.sh`, `bin/`, and `etc/`.
 
 The example preserves this camera's ONVIF configuration and keeps the previous package:
@@ -77,12 +78,12 @@ For card-reader upgrades, stop the add-on, power off, back up the card, and pres
 
 ## Roll back an upgrade
 
-Using the names above, and an unused `.failed-test4` directory:
+Using the names above, and an unused `.failed-test5` directory:
 
 ```sh
 BASE=/tmp/hd1/yi-onvif
 OLD=/tmp/hd1/yi-onvif.old-test4
-FAILED=/tmp/hd1/yi-onvif.failed-test4
+FAILED=/tmp/hd1/yi-onvif.failed-test5
 if [ -f "$OLD/start.sh" ] && [ ! -e "$FAILED" ]; then
     sh "$BASE/stop.sh"
     sleep 2
@@ -113,7 +114,7 @@ sh -n /tmp/hd1/test/equip_test.sh
 
 4. You may keep the folder under an unused name such as `yi-onvif.disabled`. The base hack and its original RTSP endpoint remain available.
 
-Restore a complete startup-script backup only if it will not discard later edits you want to retain. The manual installation instructions create `.before-yi-onvif-test4`; the original development installation used `.before-yi-native`.
+Restore a complete startup-script backup only if it will not discard later edits you want to retain. The current manual installation instructions create `.before-yi-onvif-test5`; older installations may have `.before-yi-onvif-test4` or `.before-yi-native`.
 
 ## Development installation
 

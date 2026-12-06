@@ -12,7 +12,7 @@ rtsp://NEW_CAMERA_IP:554/ch0_0.h264
 
 The add-on requires this source. If it does not work, fix the base installation before proceeding.
 
-Connect to the new camera over Telnet using its root credentials. The tested fritz-smh setup used `root` / `1234qwer`; another installation may use a different `ROOT_PASSWORD`.
+Connect to the new camera over Telnet using its root credentials. Use this camera's own root credentials; another installation may use a different `ROOT_PASSWORD`.
 
 **Run on the camera:**
 
@@ -29,7 +29,7 @@ Back up the **new camera's own card**, especially `test/equip_test.sh` and its n
 
 ## 2. Copy the package to SD
 
-Download and extract the installation ZIP from [GitHub Releases](https://github.com/direk/yi-hack/releases/tag/onvif-test4). Power off the camera before removing its card. Copy the extracted **`yi-onvif` folder** into the SD root, retaining the existing fritz-smh files.
+Download and extract the installation ZIP from [GitHub Releases](https://github.com/direk/yi-hack/releases/tag/onvif-test5). Power off the camera before removing its card. Copy the extracted **`yi-onvif` folder** into the SD root, retaining the existing fritz-smh files.
 
 Expected card layout:
 
@@ -49,7 +49,7 @@ SD/
     └── diag.sh
 ```
 
-Do not copy the entire development project or source archive. Avoid an extra directory level such as `yi22cn-onvif-test4/yi-onvif/`.
+Do not copy the entire development project or source archive. Avoid an extra directory level such as `yi22cn-onvif-test5/yi-onvif/`.
 
 Reinsert the card, power up, and reconnect over Telnet. If using an already enabled fritz-smh FTP server instead, upload to `/tmp/hd1/yi-onvif/`. FTP credentials depend on your base setup.
 
@@ -99,7 +99,7 @@ The `%s` placeholder in the configured RTSP URL is replaced with the camera addr
 sh /tmp/hd1/yi-onvif/start.sh
 ```
 
-Allow about 15–30 seconds for H.264 parameter collection. `Started` confirms the processes were launched; verify video separately.
+Allow a few seconds for the next keyframe and the Protect playback buffer. `Started` confirms the processes were launched; verify video separately.
 
 Open the corrected endpoint in VLC:
 
@@ -111,7 +111,7 @@ VLC is only a test player. It is not a relay and can be closed after testing.
 
 ## 6. Adopt in UniFi Protect
 
-The following workflow was tested with Protect **7.3.70**:
+Test5 video was confirmed with Protect **7.3.74** on two cameras. The adoption workflow was originally tested with Protect **7.3.70**:
 
 1. Enable **Discover Third-Party Cameras**.
 2. Select the new camera. Start with direct communication between the camera and recorder on the same network.
@@ -129,7 +129,7 @@ This fork already includes the optional hook in its `sd/test/equip_test.sh`. Whe
 
 ```sh
 BOOT=/tmp/hd1/test/equip_test.sh
-BACKUP=/tmp/hd1/test/equip_test.sh.before-yi-onvif-test4
+BACKUP=/tmp/hd1/test/equip_test.sh.before-yi-onvif-test5
 if [ -f "$BOOT" ]; then
     if ! grep -q '^# BEGIN yi-onvif native startup$' "$BOOT"; then
         if [ ! -e "$BACKUP" ]; then
@@ -156,4 +156,4 @@ The hook belongs at the end, after the original RTSP startup. Repeating this blo
 
 Check adoption and video, then perform one service restart as described in [operations](OPERATIONS.md). When you can test a power cycle, power off and restart the camera, allow Wi-Fi and RTSP startup to complete, and check the Protect view again.
 
-A full power-cycle test remains outstanding for the original installation. Record the hardware, base firmware, Protect version, and results for each additional camera rather than assuming all 22CN units are identical.
+A software reboot and automatic startup were verified on the first test5 camera. The second camera was updated and its video checked without a reboot. Physical power removal remains untested. Record the hardware, base firmware, Protect version, and results for each additional camera rather than assuming all 22CN units are identical.

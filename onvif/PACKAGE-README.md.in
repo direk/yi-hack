@@ -1,6 +1,6 @@
 # Yi Ants 22CN: ONVIF and RTSP for UniFi Protect
 
-Release test4. Add-on for an existing fritz-smh installation on Hi3518/ARMv5TE.
+Release test5. Add-on for an existing fritz-smh installation on Hi3518/ARMv5TE.
 Copy this `yi-onvif` folder to the SD root: `/tmp/hd1/yi-onvif` on the camera.
 See [manual installation](docs/INSTALLATION.md) before enabling automatic startup.
 Each camera needs its own identity and password. The template uses `CHANGE_ME`.
@@ -24,8 +24,8 @@ All video processing runs on the camera without re-encoding. No computer relay i
 - [Building](docs/BUILDING.md)
 
 Adoption, video, concurrent clients, reconnect, and service restart were verified
-on one 22CN camera with Protect 7.3.70. Full power-cycle startup remains untested.
+on the primary 22CN camera with Protect 7.3.74. Video was also confirmed on a second compatible camera. See docs/verification-runtime.json for the tested duration and startup checks.
 Audio, snapshots, PTZ, and motion events are not implemented.
 
 Dependency license texts are included as `LICENSE-*`. Complete corresponding sources
-and build scripts are supplied separately as `yi22cn-onvif-test4-sources.tar.gz`.
+and build scripts are supplied separately as `yi22cn-onvif-test5-sources.tar.gz`.

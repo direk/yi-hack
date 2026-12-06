@@ -14,17 +14,16 @@ cat "$BASE/etc/onvif.conf" > /tmp/yi-onvif.conf
 printf '\nifs=%s\n' "$IFACE" >> /tmp/yi-onvif.conf
 chmod 600 /tmp/yi-onvif.conf
 "$BASE/bin/lighttpd" -tt -f "$BASE/etc/lighttpd.conf"
-FIFO=/tmp/yi-normalized.h264
-if [ -e "$FIFO" ] && [ ! -p "$FIFO" ]; then
-    echo 'Unexpected non-FIFO at stream path'; exit 1
+SOCKET=/tmp/yi-normalized.sock
+if [ -e "$SOCKET" ] && [ ! -S "$SOCKET" ]; then
+    echo 'Unexpected non-socket at stream path'; exit 1
 fi
-[ -p "$FIFO" ] || mkfifo "$FIFO"
-"$BASE/bin/yi_h264_server" "$FIFO" 28554 > /tmp/yi-native-rtsp.log 2>&1 &
+"$BASE/bin/yi_h264_server" "$SOCKET" 28554 > /tmp/yi-native-rtsp.log 2>&1 &
 SERVER_PID=$!
 echo "$SERVER_PID" > /tmp/yi-native-rtsp.pid
 sleep 1
 kill -0 "$SERVER_PID" 2>/dev/null || { echo 'RTSP server failed'; exit 1; }
-"$BASE/bin/yi_normalize" rtsp://127.0.0.1:554/ch0_0.h264 "$FIFO" > /tmp/yi-native-normalize.log 2>&1 &
+"$BASE/bin/yi_normalize" rtsp://127.0.0.1:554/ch0_0.h264 "$SOCKET" > /tmp/yi-native-normalize.log 2>&1 &
 NORMALIZE_PID=$!
 echo "$NORMALIZE_PID" > /tmp/yi-native-normalize.pid
 sleep 1

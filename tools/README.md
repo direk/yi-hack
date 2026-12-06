@@ -1,6 +1,6 @@
-# Offline verification and packaging
+# Verification, diagnostics, and packaging
 
-These tools inspect files only. They never contact a camera or start a relay.
+`package_release.py` and `prepare_build.py` work offline. `check_rtsp_decode.py` and `probe_rtsp_backpressure.py` explicitly connect to the RTSP URL supplied on their command line; they never change camera settings or save pictures.
 
 Verify the tracked runtime, documentation, and startup hook:
 

@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 os.environ['ZIG_GLOBAL_CACHE_DIR'] = str(ROOT / 'zig-cache')
 os.environ['ZIG_LOCAL_CACHE_DIR'] = str(ROOT / 'zig-local-cache')
-ZIG = ROOT / 'zig-aarch64-macos-0.14.1/zig'
+ZIG = Path(os.environ.get('YI_ZIG',str(ROOT/'zig-aarch64-macos-0.14.1/zig'))).expanduser().resolve()
 CC = ROOT / 'arm-cc'
 CC.write_text('#!/bin/sh\nexec "' + str(ZIG) + '" cc -target arm-linux.3.0.8-musleabi -mcpu=arm926ej_s "$@"\n')
 CC.chmod(0o755)

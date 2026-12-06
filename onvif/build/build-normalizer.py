@@ -6,7 +6,7 @@ os.environ['ZIG_LOCAL_CACHE_DIR']=str(ROOT/'zig-local-cache')
 def run(*args,cwd=ROOT):
     print('RUN',*map(str,args),flush=True)
     subprocess.run(list(map(str,args)),cwd=cwd,check=True)
-zig=ROOT/'zig-aarch64-macos-0.14.1/zig'
+zig=Path(os.environ.get('YI_ZIG',str(ROOT/'zig-aarch64-macos-0.14.1/zig'))).expanduser().resolve()
 for name,cmd in [('arm-cc','cc -target arm-linux.3.0.8-musleabi -mcpu=arm926ej_s'),('arm-ar','ar'),('arm-cxx','c++ -target arm-linux.3.0.8-musleabi -mcpu=arm926ej_s'),('arm-ranlib','ar s')]:
     p=ROOT/name;p.write_text(f'#!/bin/sh\nexec "{zig}" {cmd} "$@"\n');p.chmod(0o755)
 ff=ROOT/'FFmpeg-n7.1.1'

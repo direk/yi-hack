@@ -36,3 +36,32 @@
      fTrackId = strDup(buf);
    }
    return fTrackId;
+--- a/liveMedia/RTPInterface.cpp
++++ b/liveMedia/RTPInterface.cpp
+@@ -357,7 +357,7 @@
+     framingHeader[1] = streamChannelId;
+     framingHeader[2] = (u_int8_t) ((packetSize&0xFF00)>>8);
+     framingHeader[3] = (u_int8_t) (packetSize&0xFF);
+-    if (!sendDataOverTCP(socketNum, tlsState, framingHeader, 4, False)) break;
++    if (!sendDataOverTCP(socketNum, tlsState, framingHeader, 4, True)) break;
+ 
+     if (!sendDataOverTCP(socketNum, tlsState, packet, packetSize, True)) break;
+ #ifdef DEBUG_SEND
+@@ -409,6 +409,7 @@
+ #ifdef DEBUG_SEND
+ 	fprintf(stderr, "sendDataOverTCP: blocking send() failed (delivering %d bytes out of %d); closing socket %d\n", sendResult, numBytesRemainingToSend, socketNum); fflush(stderr);
+ #endif
++	shutdown(socketNum, SHUT_RDWR);
+ 	removeStreamSocket(socketNum, 0xFF);
+ 	return False;
+       }
+@@ -417,7 +418,8 @@
+     } else if (sendResult < 0 && envir().getErrno() != EAGAIN) {
+       // Because the "send()" call failed, assume that the socket is now unusable, so stop
+       // using it (for both RTP and RTCP):
+-      removeStreamSocket(socketNum, 0xFF);
++      shutdown(socketNum, SHUT_RDWR);
++	removeStreamSocket(socketNum, 0xFF);
+     }
+ 
+     return False;
